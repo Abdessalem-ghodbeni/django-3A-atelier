@@ -11,6 +11,7 @@ from django.contrib.auth.admin import UserAdmin
 from .models import User
 
 
+# admin.site.register(Doctor)
 @admin.register(Specialty)
 class SpecialtyAdmin(admin.ModelAdmin):
     list_display = ("name",)
