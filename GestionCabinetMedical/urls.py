@@ -23,6 +23,9 @@ from django.conf.urls.static import static
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", include("AccountApp.urls")),
+    # Toutes les URLs de l'application AppointmentApp
+    # Le préfixe rdv/ sera ajouté automatiquement
+    path("rdv/", include("AppointmentApp.urls")),
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

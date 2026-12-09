@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Détails du rendez-vous</title>
+</head>
+<body>
+
+    <h1>Détails du rendez-vous</h1>
+
+    <h2>Informations du patient</h2>
+
+    <p>
+        Nom :
+        {{ rdv.patient.first_name }}
+        {{ rdv.patient.last_name }}
+    </p>
+
+    <p>CIN : {{ rdv.patient.national_id }}</p>
+
+    <h2>Informations du médecin</h2>
+
+    <p>
+        Dr {{ rdv.doctor.first_name }}
+        {{ rdv.doctor.last_name }}
+    </p>
+
+    <p>Téléphone : {{ rdv.doctor.phone }}</p>
+
+    <h2>Informations du rendez-vous</h2>
+
+    <p>
+        Date :
+        {{ rdv.appointment_date|date:"d/m/Y H:i" }}
+    </p>
+
+    <p>Durée : {{ rdv.duration_minutes }} minutes</p>
+
+    <p>Motif : {{ rdv.reason }}</p>
+
+    <p>Statut : {{ rdv.get_status_display }}</p>
+
+    <h2>Ordonnance</h2>
+
+    <!-- Vérifier si une ordonnance est réellement associée au rendez-vous -->
+    {% if rdv.prescription %}
+
+        <a href="{{ rdv.prescription.url }}" target="_blank">
+            Consulter l'ordonnance PDF
+        </a>
+
+    {% else %}
+
+        <p>Aucune ordonnance.</p>
+
+    {% endif %}
+
+    <p>
+        <a href="{% url 'mes_rdv' rdv.patient.id %}">
+            Retour à mes rendez-vous
+        </a>
+    </p>
+
+</body>
+</html>

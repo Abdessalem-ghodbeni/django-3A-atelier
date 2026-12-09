@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -8,35 +9,48 @@
 
     <h1>Liste des médecins</h1>
 
-    {% for doctor in medecins %}
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Username</th>
+                <th>Téléphone</th>
+                <th>Spécialités</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
 
-        <h3>
-            {{ doctor.first_name }}
-            {{ doctor.last_name }}
-        </h3>
+        <tbody>
+            {% for doctor in medecins %}
+            <tr>
+                <td>{{ doctor.last_name }}</td>
+                <td>{{ doctor.first_name }}</td>
+                <td>{{ doctor.username }}</td>
+                <td>{{ doctor.phone }}</td>
 
-        <p>Username : {{ doctor.username }}</p>
-        <p>Téléphone : {{ doctor.phone }}</p>
+                <td>
+                    {% for specialty in doctor.specialties.all %}
+                        {{ specialty.name }}{% if not forloop.last %}, {% endif %}
+                    {% empty %}
+                        Aucune spécialité
+                    {% endfor %}
+                </td>
 
-        <h4>Spécialités :</h4>
+                <td>
+                    <a href="{% url 'detail_medecin' doctor.id %}">
+                        Voir les détails
+                    </a>
+                </td>
+            </tr>
 
-        <ul>
-            {% for specialty in doctor.specialties.all %}
-                <li>{{ specialty.name }}</li>
             {% empty %}
-                <li>Aucune spécialité renseignée</li>
+            <tr>
+                <td colspan="6">Aucun médecin disponible.</td>
+            </tr>
             {% endfor %}
-        </ul>
-
-    
-
-        <hr>
-
-    {% empty %}
-
-        <p>Aucun médecin disponible.</p>
-
-    {% endfor %}
+        </tbody>
+    </table>
 
 </body>
 </html>
