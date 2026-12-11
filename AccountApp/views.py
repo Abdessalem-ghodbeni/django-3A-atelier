@@ -1,7 +1,7 @@
 from django.shortcuts import render, get_object_or_404
 from .models import Doctor, Patient
 from django.http import HttpResponse
-
+from django.views.generic import ListView
 # def ListMedecin(request):
 
 #     # 1. Récupérer tous les médecins
@@ -30,27 +30,23 @@ def bonjour(request, classe):
     return HttpResponse(message)
 
 
-from django.shortcuts import render
-from .models import Doctor
+# def ListMedecin(request):
+#     """
+#     Affiche la liste des médecins et leurs spécialités.
+#     """
 
+#     # Récupérer tous les médecins depuis la base de données.
+#     # prefetch_related permet de récupérer les spécialités
+#     # de manière optimisée pour la relation ManyToMany.
+#     # order_by('username') trie les médecins par nom d'utilisateur.
+#     medecins = Doctor.objects.prefetch_related("specialties").order_by("username")
 
-def ListMedecin(request):
-    """
-    Affiche la liste des médecins et leurs spécialités.
-    """
+#     # Transmettre les données au template grâce au dictionnaire context.
+#     context = {"medecins": medecins}
 
-    # Récupérer tous les médecins depuis la base de données.
-    # prefetch_related permet de récupérer les spécialités
-    # de manière optimisée pour la relation ManyToMany.
-    # order_by('username') trie les médecins par nom d'utilisateur.
-    medecins = Doctor.objects.prefetch_related("specialties").order_by("username")
-
-    # Transmettre les données au template grâce au dictionnaire context.
-    context = {"medecins": medecins}
-
-    # render associe les données au fichier HTML
-    # puis retourne le résultat au navigateur.
-    return render(request, "AccountApp/list_medecin.html", context)
+#     # render associe les données au fichier HTML
+#     # puis retourne le résultat au navigateur.
+#     return render(request, "AccountApp/list_medecin.html", context)
 
 
 def DetailMedecin(request, doctor_id):
@@ -78,6 +74,49 @@ def DetailMedecin(request, doctor_id):
     )
 
     # Préparer les données destinées au template.
-    context = {"doctor": doctor, "rdvs": rdvs, "patients": patients}
+    context = {"nour": doctor, "rdvs": rdvs, "patients": patients}
 
     return render(request, "AccountApp/detail_medecin.html", context)
+
+
+class ListMedecin(ListView):
+    """
+    Affiche la liste des médecins à l'aide de ListView.
+    """
+
+    # Modèle utilisé pour récupérer les données
+    model = Doctor
+
+    # Template HTML utilisé pour afficher les médecins
+    template_name = "AccountApp/list_medecin.html"
+
+    # Nom de la variable contenant la liste dans le template
+    context_object_name = "medecins"
+
+    # Définir l'ordre d'affichage des médecins
+    ordering = ["username"]
+
+    def get_queryset(self):
+        """
+        Personnaliser les objets récupérés par ListView.
+        """
+
+        return Doctor.objects.prefetch_related("specialties").order_by("username")
+
+
+class ListPatient(ListView):
+    """
+    Affiche la liste de tous les patients.
+    """
+
+    # Modèle à partir duquel les données seront récupérées
+    model = Patient
+
+    # Template utilisé pour afficher les patients
+    template_name = "AccountApp/list_patients.html"
+
+    # Nom de la variable utilisée dans le template
+    context_object_name = "patients"
+
+    # Trier les patients par nom
+    ordering = ["last_name"]

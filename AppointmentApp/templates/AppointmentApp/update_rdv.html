@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier un rendez-vous</title>
+</head>
+<body>
+
+    <h1>Modifier un rendez-vous</h1>
+
+    <form method="post">
+
+        <!-- Protection du formulaire contre les attaques CSRF -->
+        {% csrf_token %}
+
+        <!-- Afficher automatiquement les champs du formulaire -->
+        {{ form.as_p }}
+
+        <button type="submit">
+            Enregistrer les modifications
+        </button>
+
+    </form>
+
+    <p>
+        <a href="{% url 'mes_rdv' rdv.patient.id %}">
+            Retour
+        </a>
+    </p>
+
+</body>
+</html>
